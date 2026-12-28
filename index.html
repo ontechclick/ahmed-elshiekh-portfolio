@@ -800,7 +800,54 @@ nav a {white-space:nowrap}
 [data-theme=light] #years .node {background:#eff9f9;border-color:#739da1}
 [data-theme=light] #years :is(.passed,button[aria-pressed=true]) .node,[data-theme=light] #track-fill::after {background:#097e73;border-color:#097e73}
 [data-theme=light] .job h4 {color:#0d665f}
-[data-theme=light] #scene {border-radius:22px;background:radial-gradient(ellipse at 65% 70%,#1a5361,#0b2534);padding:14px;overflow:hidden}
+/* The illustrations inherit their palette, including graphics created after a tab change. */
+[data-theme=light] #scene {
+  --sun-top:#ffb942;--sun-bottom:#ffdc8a;--sun-ring:#d48b24;
+  --skyline-left:#278982;--skyline-center:#0a575c;--skyline-right:#147571;
+  --ridge:#9adbd1;--ground:#8bd1c5;--birds:#247a83;
+  border-radius:22px;padding:14px;overflow:hidden;
+  background:radial-gradient(ellipse at 66% 45%,#fff9e2 0%,transparent 50%),
+             linear-gradient(165deg,#ceeeef,#f8fffc 65%,#d1eee7);
+  box-shadow:inset 0 0 0 1px #287a7624,0 10px 30px #17494408;
+}
+[data-theme=light] #scene::before {display:none}
+[data-theme=light] #scene .sketch {stroke-width:2.2}
+[data-theme=light] #scene .sun circle:last-child {stroke-opacity:.68;stroke-width:1.4}
+[data-theme=light] #scene .birds {stroke-width:2}
+[data-theme=light] #scene #sun stop:first-child {stop-opacity:.95}
+[data-theme=light] #scene #sun stop:last-child {stop-opacity:.35}
+[data-theme=light] .course .cover {
+  --jade-top:#8de5d4;--jade-middle:#38b9a5;--jade-bottom:#08796f;
+  --blue-top:#54b9cf;--blue-bottom:#18517f;
+  --gold-top:#ffda7e;--gold-bottom:#e69032;
+  --plane-wing:#ddfff5;--fold:#116b75;--paper-edge:#228c82;
+  --mini-plane:#389d9e;--ornament:#208682;--orbit-line:#338b92;
+  --graph-axis:#437c86;--graph-line:#c56a1e;--graph-node:#dc8228;
+  --easel:#246877;--snow:#f4fffd;--summit-flag:#ee8529;
+  --mountains:#87c8c5;--foothills:#4c9d97;--pole:#216575;
+  --signal:#cf7826;--pointer:#b55f1c;--detail:#094858;
+  background:radial-gradient(ellipse at 65% 25%,#f4fffc,transparent 72%),linear-gradient(125deg,#d8f4ee,#bde8e3);
+}
+[data-theme=light] .course:nth-child(2) .cover {
+  background:radial-gradient(ellipse at 40% 50%,#f5fffe,transparent 72%),linear-gradient(133deg,#d8ecfa,#c6e6ed);
+}
+[data-theme=light] .course:nth-child(3) .cover {
+  background:radial-gradient(ellipse at 70% 35%,#fffff4,transparent 63%),linear-gradient(140deg,#e3f6ef,#c6e8da);
+}
+[data-theme=light] .workshop-art .trail {stroke:#1a7a78}
+[data-theme=light] .workshop-art.plan .trail {stroke:#f3fff9}
+[data-theme=light] .workshop-art:is(.writing,.meetings,.sales,.trainer,.office,.feasibility) {
+  --jade-top:#b1f2df;--jade-middle:#7bdaca;--jade-bottom:#3daaa0;
+}
+[data-theme=light] .consult-art {
+  --diagram-top:#50cbb9;--diagram-bottom:#097c77;
+  --diagram-ink:#085e66;--diagram-dot:#e3912e;--diagram-grid:#286571;
+  --person:#fff;--org-card:#fafffd;--org-border:#238d87;--org-mark:#23ad9a;
+  background:radial-gradient(ellipse at 50% 25%,#f6fffd,transparent 68%),linear-gradient(145deg,#d5efef,#c5eae1);
+}
+[data-theme=light] .consult-art::before {background:radial-gradient(#16757430 1px,transparent 1px) center/16px 16px}
+[data-theme=light] .consult-art .draw {stroke:var(--diagram-ink)}
+[data-theme=light] .consult-art .branch rect {filter:drop-shadow(0 3px 4px #1162601c)}
 [data-theme=light] .reading-progress {background:linear-gradient(90deg,#099282,#147078)}
 [data-theme=light] #motion {background:#fffe;color:#095e5b;border-color:#98bbb6}
 #motion {left:12px;bottom:18px}
@@ -1375,17 +1422,17 @@ function cityArt(city) {
   ).join('');
   return `<svg class="city" viewBox="0 0 500 222" fill="none" aria-hidden="true">
     <defs>
-      <linearGradient id="sun" x2="0" y2="1"><stop stop-color="#8df6dd" stop-opacity=".62"/><stop offset="1" stop-color="#176878" stop-opacity=".06"/></linearGradient>
-      <linearGradient id="horizon"><stop stop-color="#32828f"/><stop offset=".5" stop-color="#98ffe4"/><stop offset="1" stop-color="#3998a0"/></linearGradient>
+      <linearGradient id="sun" x2="0" y2="1"><stop stop-color="var(--sun-top,#8df6dd)" stop-opacity=".62"/><stop offset="1" stop-color="var(--sun-bottom,#176878)" stop-opacity=".06"/></linearGradient>
+      <linearGradient id="horizon"><stop stop-color="var(--skyline-left,#32828f)"/><stop offset=".5" stop-color="var(--skyline-center,#98ffe4)"/><stop offset="1" stop-color="var(--skyline-right,#3998a0)"/></linearGradient>
     </defs>
     <g class="sun">
       <circle cx="327" cy="93" r="64" fill="url(#sun)"/>
-      <circle cx="327" cy="93" r="78" stroke="#79dbcf" stroke-opacity=".22" stroke-dasharray="1 5"/>
+      <circle cx="327" cy="93" r="78" stroke="var(--sun-ring,#79dbcf)" stroke-opacity=".22" stroke-dasharray="1 5"/>
     </g>
-    <path d="M10 178Q99 117 227 152T490 151V183H10Z" fill="#17525c" opacity=".5"/>
-    <path d="M10 182Q95 160 203 167T490 151V183H10Z" fill="#103846"/>
+    <path d="M10 178Q99 117 227 152T490 151V183H10Z" fill="var(--ridge,#17525c)" opacity=".5"/>
+    <path d="M10 182Q95 160 203 167T490 151V183H10Z" fill="var(--ground,#103846)"/>
     <g stroke="url(#horizon)" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round">${outlines}</g>
-    <g class="birds" stroke="#b3efe3" stroke-width="1.5" stroke-linecap="round">
+    <g class="birds" stroke="var(--birds,#b3efe3)" stroke-width="1.5" stroke-linecap="round">
       <path d="M104 52q8-1 12 5 4-7 12-7 M134 37q5 0 9 4 3-5 10-6 M76 61q5 0 8 4 3-5 9-5"/>
     </g>
   </svg>`;
@@ -1395,13 +1442,13 @@ const workshopIllustrations = {
   change: `
     <path class="trail" d="M-8 131Q95 169 124 113C152 53 40 87 96 128Q145 158 215 82"/>
     <g class="float">
-      <path d="M113 65 286 26 181 91Z" fill="#cefff6"/>
+      <path d="M113 65 286 26 181 91Z" fill="var(--plane-wing,#cefff6)"/>
       <path d="M181 91 286 26 170 112Z" fill="#19768a"/>
-      <path d="M170 112 187 82 286 26Z" fill="#399ba3"/>
+      <path d="M170 112 187 82 286 26Z" fill="var(--fold,#399ba3)"/>
       <path d="M187 82 286 26 229 128Z" fill="url(#mint)"/>
-      <path d="M113 65 286 26 229 128 187 82 170 112 172 88Z" stroke="#9fffee" stroke-width="1.2"/>
+      <path d="M113 65 286 26 229 128 187 82 170 112 172 88Z" stroke="var(--paper-edge,#9fffee)" stroke-width="1.2"/>
     </g>
-    <path d="m47 49 37-11-14 23-6-10Z M281 121l39-15-13 24-9-9Z" fill="#86d6e9" opacity=".55"/>`,
+    <path d="m47 49 37-11-14 23-6-10Z M281 121l39-15-13 24-9-9Z" fill="var(--mini-plane,#86d6e9)" opacity=".55"/>`,
   dialogue: `
     <g class="back-bubble">
       <path d="M182 57h61q27 0 27 27v11q0 20-20 25l5 22-29-20h-44q-26 0-26-26V83q0-26 26-26Z" fill="url(#blue)"/>
@@ -1409,48 +1456,48 @@ const workshopIllustrations = {
     </g>
     <g class="float">
       <path d="M115 23h69q30 0 30 30v17q0 30-30 30h-40l-33 23 4-23q-30 0-30-30V53q0-30 30-30Z" fill="url(#mint)" stroke="#dffff6"/>
-      <g fill="#105566"><circle class="typing" cx="125" cy="62" r="6"/><circle class="typing" cx="149" cy="62" r="6"/><circle class="typing" cx="173" cy="62" r="6"/></g>
+      <g fill="var(--detail,#105566)"><circle class="typing" cx="125" cy="62" r="6"/><circle class="typing" cx="149" cy="62" r="6"/><circle class="typing" cx="173" cy="62" r="6"/></g>
     </g>`,
   plan: `
     <circle cx="229" cy="70" r="44" fill="url(#gold)"/>
-    <path d="M0 151 72 84 122 114 166 80 211 107 259 72 360 141V170H0Z" fill="#25607a"/>
+    <path d="M0 151 72 84 122 114 166 80 211 107 259 72 360 141V170H0Z" fill="var(--mountains,#25607a)"/>
     <path d="M62 165 180 41 282 165Z" fill="url(#mint)"/>
     <path d="M180 41 156 118 120 165H286Z" fill="url(#blue)"/>
-    <path d="M180 41 135 89 164 78 176 92 187 74 209 77Z" fill="#defff7"/>
-    <path d="M0 139 56 124 119 156 163 145 202 155 304 118 360 139V170H0Z" fill="#0c3850"/>
-    <path d="M180 43V11" stroke="#ecfffb" stroke-width="2"/>
-    <path d="M181 11Q193 5 213 13L206 19 213 25Q198 20 181 26Z" fill="#ffca83"/>
+    <path d="M180 41 135 89 164 78 176 92 187 74 209 77Z" fill="var(--snow,#defff7)"/>
+    <path d="M0 139 56 124 119 156 163 145 202 155 304 118 360 139V170H0Z" fill="var(--foothills,#0c3850)"/>
+    <path d="M180 43V11" stroke="var(--pole,#ecfffb)" stroke-width="2"/>
+    <path d="M181 11Q193 5 213 13L206 19 213 25Q198 20 181 26Z" fill="var(--summit-flag,#ffca83)"/>
     <path class="trail" d="M85 174Q105 147 156 139T172 112T167 91"/>`,
   roi: `
     <g fill="url(#blue)"><rect x="87" y="100" width="35" height="36" rx="5"/><rect x="137" y="82" width="35" height="54" rx="5"/><rect x="187" y="66" width="35" height="70" rx="5"/></g>
     <rect x="237" y="42" width="35" height="94" rx="5" fill="url(#mint)"/>
-    <path d="M69 137H291" stroke="#b2ece9"/>
-    <path class="trace" d="M85 80 144 49 182 54 249 21" stroke="#ffe8a6" stroke-width="4" stroke-linecap="round" pathLength="1"/>
-    <g fill="#ffdda3"><circle cx="85" cy="80" r="5"/><circle cx="144" cy="49" r="5"/><circle cx="182" cy="54" r="5"/><circle cx="249" cy="21" r="5"/></g>`,
+    <path d="M69 137H291" stroke="var(--graph-axis,#b2ece9)"/>
+    <path class="trace" d="M85 80 144 49 182 54 249 21" stroke="var(--graph-line,#ffe8a6)" stroke-width="4" stroke-linecap="round" pathLength="1"/>
+    <g fill="var(--graph-node,#ffdda3)"><circle cx="85" cy="80" r="5"/><circle cx="144" cy="49" r="5"/><circle cx="182" cy="54" r="5"/><circle cx="249" cy="21" r="5"/></g>`,
   trainer: `
-    <path d="M174 91 139 146 M192 91 227 146 M183 83v56" stroke="#8bded6" stroke-width="5"/>
+    <path d="M174 91 139 146 M192 91 227 146 M183 83v56" stroke="var(--easel,#8bded6)" stroke-width="5"/>
     <rect x="106" y="30" width="154" height="86" rx="6" fill="url(#mint)"/>
-    <rect x="98" y="23" width="170" height="11" rx="5" fill="#d9fffa"/>
-    <path d="M184 57H238M184 74h38M184 91h46" stroke="#136278" stroke-width="5" stroke-linecap="round"/>
+    <rect x="98" y="23" width="170" height="11" rx="5" fill="var(--easel,#d9fffa)"/>
+    <path d="M184 57H238M184 74h38M184 91h46" stroke="var(--detail,#136278)" stroke-width="5" stroke-linecap="round"/>
     <circle cx="148" cy="74" r="21" fill="#166a83"/><path d="M148 74V49A25 25 0 0 1 173 74Z" fill="#ffd59a"/>
-    <g class="float"><path d="m209 89 32 10-14 4-5 15Z" fill="#fff2c6" stroke="#105566" stroke-width="2"/></g>`,
+    <g class="float"><path d="m209 89 32 10-14 4-5 15Z" fill="#fff2c6" stroke="var(--detail,#105566)" stroke-width="2"/></g>`,
   target: `
     <circle cx="169" cy="84" r="62" fill="url(#mint)"/><circle cx="169" cy="84" r="47" fill="#125271"/>
     <circle cx="169" cy="84" r="33" fill="#91eee7"/><circle cx="169" cy="84" r="18" fill="#185870"/>
-    <path d="M169 84 255 21" stroke="#fff6ce" stroke-width="5" stroke-linecap="round"/>
+    <path d="M169 84 255 21" stroke="var(--pointer,#fff6ce)" stroke-width="5" stroke-linecap="round"/>
     <path d="m225 42 6-21 29-13-4 14 18 6-29 16Z" fill="url(#gold)"/>`,
   writing: `
     <g transform="rotate(-8 174 85)">
       <rect x="111" y="21" width="103" height="121" rx="7" fill="url(#blue)"/>
       <rect x="127" y="15" width="98" height="122" rx="7" fill="url(#mint)"/>
-      <path d="M145 40h33M145 58h61M145 74h45M145 90h55M145 106h35" stroke="#226979" stroke-width="5" stroke-linecap="round"/>
+      <path d="M145 40h33M145 58h61M145 74h45M145 90h55M145 106h35" stroke="var(--detail,#226979)" stroke-width="5" stroke-linecap="round"/>
     </g><g class="float"><path d="m184 119 8-25 61-64 15 15-62 64Z" fill="url(#gold)"/>
     <path d="m184 119 8-25 14 15Z" fill="#fff2cb"/><path d="m184 119 4-11 6 6Z" fill="#274953"/></g>`,
   meetings: `
     <rect x="107" y="28" width="146" height="111" rx="13" fill="url(#mint)"/>
     <path d="M107 59V42Q107 28 121 28H239Q253 28 253 42V59Z" fill="url(#blue)"/>
     <path d="M142 18v21M218 18v21" stroke="#e9fff9" stroke-width="8" stroke-linecap="round"/>
-    <path d="M132 82h2m22 0h2m22 0h2m22 0h2m22 0h2M132 109h2m22 0h2m22 0h2" stroke="#166279" stroke-linecap="round" stroke-width="11"/>
+    <path d="M132 82h2m22 0h2m22 0h2m22 0h2m22 0h2M132 109h2m22 0h2m22 0h2" stroke="var(--detail,#166279)" stroke-linecap="round" stroke-width="11"/>
     <g class="float"><circle cx="231" cy="111" r="31" fill="#15485d" stroke="#cbfff1" stroke-width="2"/><path d="m216 112 10 9 19-21" stroke="#8bf9d4" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g>`,
   office: `
     <g transform="rotate(-7 178 90)"><rect x="91" y="44" width="170" height="92" rx="9" fill="url(#blue)"/><path d="M91 51 176 108 261 51" fill="#b9fff0"/></g>
@@ -1459,7 +1506,7 @@ const workshopIllustrations = {
   feasibility: `
     <g transform="rotate(-8 155 85)"><rect x="109" y="18" width="98" height="123" rx="10" fill="url(#mint)"/>
     <rect x="121" y="31" width="74" height="29" rx="4" fill="#15516a"/>
-    <path d="M128 79h4m18 0h4m18 0h10M128 100h4m18 0h4m18 0h10M128 121h4m18 0h4m18 0h10" stroke="#145768" stroke-linecap="round" stroke-width="10"/></g>
+    <path d="M128 79h4m18 0h4m18 0h10M128 100h4m18 0h4m18 0h10M128 121h4m18 0h4m18 0h10" stroke="var(--detail,#145768)" stroke-linecap="round" stroke-width="10"/></g>
     <g class="float"><circle cx="229" cy="100" r="43" fill="url(#gold)"/><circle cx="229" cy="100" r="34" stroke="#bc7831" stroke-width="1.5"/>
     <path d="M215 111l28-23" stroke="#915923" stroke-width="4"/><g fill="#915923"><circle cx="218" cy="90" r="5"/><circle cx="240" cy="110" r="5"/></g></g>`,
   marketing: `
@@ -1467,27 +1514,27 @@ const workshopIllustrations = {
       <path d="M127 92h26l8 51h-23Z" fill="url(#blue)"/><rect x="90" y="57" width="65" height="46" rx="12" fill="url(#mint)"/>
       <path d="M133 57 228 22V138L133 103Z" fill="url(#mint)"/><ellipse cx="228" cy="80" rx="20" ry="58" fill="#144765" stroke="#aefff4" stroke-width="4"/>
       <path d="M215 64Q247 81 215 96Z" fill="#4bb6bd"/>
-      <path class="trace" d="M264 80h30M261 57l22-15M261 103l22 15" stroke="#ffdc92" stroke-width="5" stroke-linecap="round" pathLength="1"/>
+      <path class="trace" d="M264 80h30M261 57l22-15M261 103l22 15" stroke="var(--signal,#ffdc92)" stroke-width="5" stroke-linecap="round" pathLength="1"/>
     </g>`,
   sales: `
     <path d="M93 131Q52 39 140 53T249 71" class="trail"/>
     <rect x="135" y="19" width="101" height="125" rx="9" fill="url(#mint)" transform="rotate(7 186 81)"/>
-    <path d="M160 45l56 7M158 61l39 5M155 80l40 5M152 97l30 4" stroke="#155e73" stroke-width="5" stroke-linecap="round"/>
+    <path d="M160 45l56 7M158 61l39 5M155 80l40 5M152 97l30 4" stroke="var(--detail,#155e73)" stroke-width="5" stroke-linecap="round"/>
     <g class="float"><circle cx="227" cy="106" r="39" fill="url(#blue)" stroke="#c5fff9" stroke-width="2"/><path d="m209 105 13 13 23-25" stroke="#effff8" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g>`
 };
 function workshopArt(key) {
   const art = workshopIllustrations[key].replaceAll('url(#', 'url(#'+key+'-');
-  return `<svg fill="none" class="workshop-art" viewBox="0 0 360 164" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+  return `<svg fill="none" class="workshop-art ${key}" viewBox="0 0 360 164" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
     <defs>
-      <linearGradient id="${key}-mint" x1="0" x2=".8" y2="1"><stop stop-color="#e2fff7"/><stop offset=".55" stop-color="#76efce"/><stop offset="1" stop-color="#27a9a3"/></linearGradient>
-      <linearGradient id="${key}-blue" x1="0" x2=".85" y2="1"><stop stop-color="#72deed"/><stop offset="1" stop-color="#2273ae"/></linearGradient>
-      <linearGradient id="${key}-gold" x1="0" x2=".7" y2="1"><stop stop-color="#fff2c7"/><stop offset="1" stop-color="#efae5b"/></linearGradient>
+      <linearGradient id="${key}-mint" x1="0" x2=".8" y2="1"><stop stop-color="var(--jade-top,#e2fff7)"/><stop offset=".55" stop-color="var(--jade-middle,#76efce)"/><stop offset="1" stop-color="var(--jade-bottom,#27a9a3)"/></linearGradient>
+      <linearGradient id="${key}-blue" x1="0" x2=".85" y2="1"><stop stop-color="var(--blue-top,#72deed)"/><stop offset="1" stop-color="var(--blue-bottom,#2273ae)"/></linearGradient>
+      <linearGradient id="${key}-gold" x1="0" x2=".7" y2="1"><stop stop-color="var(--gold-top,#fff2c7)"/><stop offset="1" stop-color="var(--gold-bottom,#efae5b)"/></linearGradient>
     </defs>
-    <g stroke="#97ecdf" opacity=".21">
+    <g stroke="var(--orbit-line,#97ecdf)" opacity=".21">
       <ellipse cx="180" cy="84" rx="147" ry="59" transform="rotate(-13 180 84)" stroke-dasharray="2 5"/>
       <circle cx="180" cy="84" r="98"/><circle cx="180" cy="84" r="125" opacity=".4"/>
     </g>
-    <g fill="#b6ffef"><circle cx="51" cy="107" r="2.4"/><circle cx="301" cy="45" r="2.8"/><path d="M65 67h10m-5-5v10M288 96h10m-5-5v10" stroke="#b6ffef" stroke-width="1.3"/></g>
+    <g fill="var(--ornament,#b6ffef)"><circle cx="51" cy="107" r="2.4"/><circle cx="301" cy="45" r="2.8"/><path d="M65 67h10m-5-5v10M288 96h10m-5-5v10" stroke="var(--ornament,#b6ffef)" stroke-width="1.3"/></g>
     ${art}
   </svg>`;
 }
@@ -1718,18 +1765,18 @@ const advisory = [
     question:['من يتّخذ القرار؟','Who makes the decision?'],
     work:['أراجع مسار العمل مع الفريق لتحديد مواضع التأخير وتداخل الصلاحيات، ثم أوضّح مسؤولية كل دور في الهيكل التنظيمي والوصف الوظيفي.','I trace how work moves through the team, identify delays and overlapping responsibilities, then clarify decision-making authority in the organization chart and job descriptions.'],
     visual:`<path class="draw" d="M180 52V73H68V95M180 73V95M180 73H292V95" pathLength="1"/>
-      <g class="org-root"><rect x="146" y="10" width="68" height="42" rx="11" fill="url(#advisor-fill)"/><circle cx="180" cy="25" r="6" fill="#12465a"/><path d="M168 42Q180 24 192 42Z" fill="#12465a"/></g>
-      ${[68,180,292].map((x,i)=>`<g class="branch" style="--i:${i}"><rect x="${x-42}" y="95" width="84" height="44" rx="10" fill="#12465a" stroke="#75dacc" stroke-width="1.5"/><circle cx="${x-21}" cy="117" r="8" fill="#84edd9"/><path d="M${x-4} 112h30m-30 10h19" stroke="#cbf7ef" stroke-width="3" stroke-linecap="round"/></g>`).join('')}`
+      <g class="org-root"><rect x="146" y="10" width="68" height="42" rx="11" fill="url(#advisor-fill)"/><circle cx="180" cy="25" r="6" fill="var(--person,#12465a)"/><path d="M168 42Q180 24 192 42Z" fill="var(--person,#12465a)"/></g>
+      ${[68,180,292].map((x,i)=>`<g class="branch" style="--i:${i}"><rect x="${x-42}" y="95" width="84" height="44" rx="10" fill="var(--org-card,#12465a)" stroke="var(--org-border,#75dacc)" stroke-width="1.5"/><circle cx="${x-21}" cy="117" r="8" fill="var(--org-mark,#84edd9)"/><path d="M${x-4} 112h30m-30 10h19" stroke="var(--diagram-ink,#cbf7ef)" stroke-width="3" stroke-linecap="round"/></g>`).join('')}`
   },
   {
     title:['إدارة الأداء','Performance management'],
     icon:'chart',
     question:['كيف نقيس التقدّم؟','How do we measure progress?'],
     work:['أحدّد الكفاءات المطلوبة لكل وظيفة وأربطها بسلوكيات يمكن ملاحظتها، ثم أصمّم نماذج تقييم تساعد المدير على توثيق الأداء وتقديم ملاحظات محدّدة.','I translate the skills each role needs into observable behaviors and design appraisal forms that help managers document performance and give specific feedback.'],
-    visual:`<path d="M38 135H322M38 95H322M38 55H322" stroke="#9ddad5" stroke-opacity=".2" stroke-dasharray="3 5"/>
+    visual:`<path d="M38 135H322M38 95H322M38 55H322" stroke="var(--diagram-grid,#9ddad5)" stroke-opacity=".2" stroke-dasharray="3 5"/>
       ${[32,54,44,76,91].map((h,i)=>`<rect class="bar-rise" style="--i:${i}" x="${57+i*54}" y="${135-h}" width="30" height="${h}" rx="5" fill="url(#advisor-fill)"/>`).join('')}
       <path class="draw" d="M72 82 126 60 180 71 234 37 288 22" pathLength="1"/>
-      ${[[72,82],[126,60],[180,71],[234,37],[288,22]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="5" fill="#ffdc9f"/>`).join('')}`
+      ${[[72,82],[126,60],[180,71],[234,37],[288,22]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="5" fill="var(--diagram-dot,#ffdc9f)"/>`).join('')}`
   },
   {
     title:['التطوّر الوظيفي','Career development'],
@@ -1737,8 +1784,8 @@ const advisory = [
     question:['كيف نُعِدّ قادة المستقبل؟','How do we prepare future leaders?'],
     work:['أرسم مع الفريق مسارات التقدّم الوظيفي وأحدّد شروط الانتقال بين الأدوار، ثم أضع خططًا لإعداد البدلاء للمناصب الرئيسية.','I map career paths with the team, define what it takes to move between roles and develop succession plans for key positions.'],
     visual:`<path class="draw" pathLength="1" d="M36 127H95V101H155V75H215V49H275V23H322"/>
-      ${[0,1,2,3].map(i=>`<g class="branch" style="--i:${i}"><rect x="${45+i*60}" y="${135-i*26}" width="43" height="${10+i*26}" rx="4" fill="url(#advisor-fill)"/><circle cx="${66+i*60}" cy="${127-i*26}" r="5" fill="#d4fff3"/></g>`).join('')}
-      <path d="M298 49 303 61 316 62 306 71 309 84 298 77 286 84 289 71 279 62 292 61Z" fill="#ffdc9f"/>`
+      ${[0,1,2,3].map(i=>`<g class="branch" style="--i:${i}"><rect x="${45+i*60}" y="${135-i*26}" width="43" height="${10+i*26}" rx="4" fill="url(#advisor-fill)"/><circle cx="${66+i*60}" cy="${127-i*26}" r="5" fill="var(--diagram-ink,#d4fff3)"/></g>`).join('')}
+      <path d="M298 49 303 61 316 62 306 71 309 84 298 77 286 84 289 71 279 62 292 61Z" fill="var(--diagram-dot,#ffdc9f)"/>`
   }
 ];
 const credentials = [
@@ -1762,7 +1809,7 @@ function showService() {
   byId('consult-panel').innerHTML = `
     <div class="consult-art">
       <svg viewBox="0 0 360 156" aria-hidden="true" fill="none">
-        <defs><linearGradient id="advisor-fill" x2=".5" y2="1"><stop stop-color="#befff1"/><stop offset="1" stop-color="#49c7b8"/></linearGradient></defs>
+        <defs><linearGradient id="advisor-fill" x2=".5" y2="1"><stop stop-color="var(--diagram-top,#befff1)"/><stop offset="1" stop-color="var(--diagram-bottom,#49c7b8)"/></linearGradient></defs>
         ${selected.visual}
       </svg>
     </div>
