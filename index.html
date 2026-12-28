@@ -426,13 +426,17 @@ footer p,.base {color:var(--muted)}
 #tour.playing {background:#173e4b;color:var(--mint);box-shadow:inset 0 0 0 1px #68c4bc}
 .rail-window {overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;margin:35px -12px 20px;padding:5px 12px}
 .rail-window::-webkit-scrollbar {display:none}
-.rail {position:relative;min-width:885px}
-.track {position:absolute;top:50%;height:2px;inset-inline:6.25%;transform:translateY(-50%);background:#335566}
+.rail {position:relative;min-width:calc(var(--stops) * 110px)}
+.track {position:absolute;top:50%;height:2px;inset-inline:calc(50% / var(--stops));transform:translateY(-50%);background:#335566}
 #track-fill {height:100%;position:relative;background:var(--mint);box-shadow:0 0 8px #61efdb66;transition:width .64s var(--ease)}
 #track-fill::after {content:'';position:absolute;inset-inline-end:-6px;top:-5px;width:12px;height:12px;background:#abf9ea;border-radius:50%;box-shadow:0 0 18px 4px #45eacf80;z-index:1}
-#years {display:grid;grid-template-columns:repeat(8,minmax(0,1fr))}
+#years {display:grid;grid-template-columns:repeat(var(--stops),minmax(0,1fr))}
+#b14 {scroll-margin-top:40px}
+.place.since::before {display:none}
+.place.since time {font-weight:700}
 #years button {display:grid;grid-template-rows:34px 42px 34px;place-items:center;position:relative;color:#a5bfcc;font-weight:600;font-size:1rem}
-#years button bdi {font:700 1rem/1.1 DM,sans-serif;letter-spacing:-.035em;direction:ltr}
+#years button bdi {font:700 1rem/1.1 DM,Almarai,sans-serif;letter-spacing:-.035em}
+#years button bdi:dir(rtl) {letter-spacing:0;font-size:.86rem;white-space:nowrap}
 #years button span:last-child {font-size:.94rem;white-space:nowrap}
 .node {width:13px;height:13px;border:2px solid #698a99;background:#0a2131;border-radius:50%;position:relative;transition:background .35s,transform .35s,border-color .35s}
 #years .passed .node {background:var(--mint);border-color:var(--mint)}
@@ -512,7 +516,7 @@ footer p,.base {color:var(--muted)}
   .job h3 {font-size:1.4rem}
   .job h4 {font-size:1rem}
   .job p {font-size:1rem;line-height:1.72}
-  .rail {min-width:846px}
+  .rail {min-width:calc(var(--stops) * 106px)}
   #years button {grid-template-rows:30px 36px 30px}
   #years button bdi {font-size:.95rem}
 }
@@ -697,6 +701,7 @@ footer p,.base {color:var(--muted)}
   .categories button {padding-inline:8px;gap:6px;font-size:.9rem}
   .categories i {font-size:.86rem}
 }
+
 :root {
   --surface:#fff; --wash:#edf6f5; --body-ink:#102f3a;
   --secondary:#465f6a; --accent:#086f66; --rule:#c8deda;
@@ -1065,11 +1070,11 @@ nav a {white-space:nowrap}
   </div>
 </div>
 <section class="section journey" id="journey" aria-labelledby="journey-title">
-  <div class="wrap">
+  <div class="wrap" id="b14">
     <div class="journey-head">
       <div>
         <h2 id="journey-title" data-en="Career timeline">الخط الزمني لمسيرتي</h2>
-        <p data-en="Choose a year or play the journey from Cairo to Al Ain.">اختر سنة أو شغّل الرحلة من القاهرة إلى العين.</p>
+        <p data-en="Choose a milestone or play the journey from the beginning.">اختر محطة أو شغّل الرحلة من البداية.</p>
       </div>
       <div class="journey-controls">
         <button id="tour"><i></i><span></span></button>
@@ -1305,6 +1310,10 @@ const programs = [
 ];
 
 const historyItems = [
+  {period:['أغسطس 2026','Aug 2026'], start:'2026-08', since:['منذ أغسطس 2026','Since August 2026'],
+    city:'growth', label:['بي ١٤','B14'], jobs:[
+      [null,['مجموعة بي ١٤','B14 Group'],['مدير تطوير الأعمال','Business Development Manager']]
+  ]},
   {period:'2025–2026',city:'ain', label:['بيراميدز','Pyramids'], jobs:[
     [['العين، الإمارات','Al Ain, UAE'],['معهد بيراميدز للتدريب','Pyramids Training Institute'],['مدير التدريب والتطوير','Director of Training & Development'],['أشرفت على تطوير أكثر من 20 برنامجًا أكاديميًا وتدريبيًا، شملت شهادات في اللغات وبرامج مخصّصة للشركات. وعملت مع جهات حكومية وشركات في أبوظبي لتحديد احتياجاتها وتخطيط التدريب.','I oversaw more than 20 academic and professional programs, including language certifications and custom corporate courses. I worked with government agencies and businesses in Abu Dhabi to identify training needs and plan delivery.']]
   ]},
@@ -1334,6 +1343,11 @@ const historyItems = [
 ].reverse();
 // Architectural silhouettes for the four cities on the timeline.
 const landmarks = {
+  growth: [
+    'M18 184H482 M67 184V158H111V184 M134 184V135H178V184 M201 184V116H245V184 M268 184V127H312V184 M335 184V97H379V184 M402 184V66H446V184',
+    'M77 158V184 M144 135V184 M211 116V184 M278 127V184 M345 97V184 M412 66V184 M64 196H262 M304 196H443 M206 205H371',
+    'M47 141L152 104 221 72 289 98 356 65 440 23 M406 21 440 23 421 52'
+  ],
   cairo: [
     'M15 183 103 87 179 183Z M103 87 121 183 179 183 M152 149 222 60 321 183H176 M222 60 248 183 321 183 M278 130 313 101 376 183H321 M313 101 336 183',
     'M399 184 404 105 400 83 394 77H427L421 83 417 105 423 184 M397 72H424V77H397Z M401 72V61H420V72 M410 61V35 M403 89H419 M404 107 418 121 402 136 421 153 401 172 412 184 M417 107 403 121 419 136 402 153 422 172 411 184',
@@ -1507,7 +1521,8 @@ function icon(name) {
 document.querySelectorAll('[data-icon]').forEach(el => el.innerHTML = icon(el.dataset.icon));
 let language = 0;
 let category = 0;
-let milestone = 0;
+const b14Stop = historyItems.findIndex(item => item.start === '2026-08');
+let milestone = location.hash === '#b14' ? b14Stop : 0;
 const expandedCourses = new Set();
 const choose = texts => texts[language];
 const translatable = document.querySelectorAll('[data-en]');
@@ -1550,6 +1565,7 @@ const rail = byId('rail-window');
 const years = byId('years');
 const tour = byId('tour');
 const lastStop = historyItems.length-1;
+rail.style.setProperty('--stops',historyItems.length);
 let playing = false;
 let timer;
 let tourVisible = true;
@@ -1595,8 +1611,9 @@ function renderJob() {
   byId('scene').innerHTML = cityArt(current.city);
   byId('role').innerHTML = current.jobs.map(([place,company,role,description]) =>
     `<article class="job">
-      <div class="place"><i>${icon('pin')}</i>${choose(place)}<bdi dir="ltr">${current.period}</bdi></div>
-      <h3>${choose(company)}</h3><h4>${choose(role)}</h4><p>${choose(description)}</p>
+      ${place ? `<div class="place"><i>${icon('pin')}</i>${choose(place)}<bdi dir="ltr">${current.period}</bdi></div>`
+        : `<div class="place since"><i>${icon('chart')}</i><time datetime="${current.start}">${choose(current.since)}</time></div>`}
+      <h3>${choose(company)}</h3><h4>${choose(role)}</h4>${description ? `<p>${choose(description)}</p>` : ''}
     </article>`
   ).join('');
   Array.from(years.children).forEach((button,index) => {
@@ -1620,7 +1637,7 @@ function selectStop(index, automatic = false) {
 }
 function buildRail() {
   years.innerHTML = historyItems.map(item =>
-    `<button aria-controls="role"><bdi dir="ltr">${item.period}</bdi><span class="node" aria-hidden="true"></span><span>${choose(item.label)}</span></button>`
+    `<button aria-controls="role"><bdi dir="auto">${Array.isArray(item.period) ? choose(item.period) : item.period}</bdi><span class="node" aria-hidden="true"></span><span>${choose(item.label)}</span></button>`
   ).join('');
   Array.from(years.children).forEach((button,index) => {
     button.style.setProperty('--order',index);
@@ -1680,6 +1697,9 @@ byId('story').addEventListener('touchend', event => {
   }
 },{passive:true});
 window.addEventListener('resize',()=>centerYear(true));
+window.addEventListener('hashchange',()=>{
+  if (location.hash === '#b14') selectStop(b14Stop);
+});
 function setOptions(container, labels, active, onChange) {
   container.innerHTML = labels.map((label,i) => `<button aria-pressed="${i === active}">${label}</button>`).join('');
   Array.from(container.children).forEach((button, i) => {
